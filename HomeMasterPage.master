@@ -1,0 +1,129 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HomeMasterPage.master.cs" Inherits="HomeMasterPage" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server" /></title>
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        /* Navbar glassmorphism effect */
+        .navbar {
+            background: rgba(0, 0, 0, 0.85) !important;
+            backdrop-filter: blur(12px);
+            padding: 12px 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0dcaf0 !important;
+        }
+        .navbar-nav .nav-link {
+            color: #f8f9fa !important;
+            font-weight: 500;
+            margin-left: 15px;
+            transition: all 0.3s ease-in-out;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #0dcaf0 !important;
+            transform: translateY(-2px);
+        }
+        .logo{
+            border-radius:50%;
+        }
+        /* Dropdown menu styling */
+        .dropdown-menu {
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 10px;
+            min-width: 250px;
+        }
+        .dropdown-item {
+            color: #f8f9fa;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, #0dcaf0, #6610f2);
+            color: #fff;
+            transform: translateX(5px);
+        }
+        .dropdown-item i {
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: #bbb;
+            font-size: 0.9rem;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg fixed-top shadow-lg">
+            <div class="container">
+                <a class="navbar-brand" href="Default.aspx">
+                    <img src="logo/images (1).png" width="50px" class="logo"/> FreeLancerHub
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item"><a class="nav-link" href="Default.aspx">Home</a></li>
+
+                        <!-- Registration Dropdown -->
+                       <li class="nav-item">
+    <a class="nav-link" href="Register.aspx">
+        <i class="fa fa-user-plus"></i> Registration
+    </a>
+</li>
+
+
+                        <!-- Login Dropdown -->
+                      <li class="nav-item">
+                            <a class="nav-link" href="Login.aspx"  >
+                                <i class="fa fa-sign-in-alt"></i> Login
+                            </a>
+</li>
+                            <%--<ul class="dropdown-menu" aria-labelledby="loginDropdown">
+                                <li><a class="dropdown-item" href="FreelancerLogin.aspx"><i class="fa fa-user"></i> Freelancer Login</a></li>
+                                <li><a class="dropdown-item" href="ClientLogin.aspx"><i class="fa fa-briefcase"></i> Client Login</a></li>
+                                <li><a class="dropdown-item" href="AdminLogin.aspx"><i class="fa fa-user-shield"></i> Admin Login</a></li>
+                            </ul>--%>
+
+                        <li class="nav-item"><a class="nav-link" href="About.aspx"><i class="fa fa-info-circle"></i> About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Contact.aspx"><i class="fa fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <main class="mt-5 pt-5">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <!-- Footer -->
+        <%--<footer class="text-center mt-5">
+            <p>&copy; <%: DateTime.Now.Year %> SkillHub. All Rights Reserved.</p>
+        </footer>--%>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
